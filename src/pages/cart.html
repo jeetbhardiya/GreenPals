@@ -1,0 +1,57 @@
+<!--{"title":"Your cart | GreenPals","description":"Your GreenPals cart and checkout. Send your order on WhatsApp and we'll confirm delivery and share a secure payment link.","nav":"","noindex":true,"search":"The GreenPals cart and checkout page. Shows the pals and refills added, with quantities, totals in rupees and free shipping, then a delivery details form that prepares the order to send on WhatsApp. Clean two-column checkout layout."}-->
+<section class="page-head" style="padding-bottom:24px">
+  <div class="wrap"><h1 class="h1">Your cart</h1></div>
+</section>
+<div class="wrap" id="cart-root">
+  <div class="cart-layout">
+    <div>
+      <div id="cart-lines"></div>
+      <form class="checkout" id="checkout" novalidate hidden>
+        <h2>Delivery details</h2>
+        <div id="checkout-form-wrap">
+          <div class="two">
+            <div class="field"><label for="o-name">Full name</label><input class="input" id="o-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="o-phone">Mobile number</label><input class="input" id="o-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile" required><span class="hint">We&rsquo;ll confirm your order on WhatsApp.</span></div>
+          </div>
+          <div class="field"><label for="o-email">Email <span class="muted">(optional)</span></label><input class="input" id="o-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="o-address">Address</label><textarea class="textarea" id="o-address" name="address" autocomplete="street-address" required style="min-height:80px"></textarea></div>
+          <div class="two">
+            <div class="field"><label for="o-city">City</label><input class="input" id="o-city" name="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="o-pin">Pincode</label><input class="input" id="o-pin" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" required></div>
+          </div>
+          <div class="field"><label for="o-state">State</label><input class="input" id="o-state" name="state" autocomplete="address-level1"></div>
+          <div class="field"><label for="o-notes">Order notes <span class="muted">(optional)</span></label><textarea class="textarea" id="o-notes" name="notes" placeholder="A delivery date for a gift, or anything we should know" style="min-height:80px"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <aside class="summary" id="cart-summary" hidden aria-label="Order summary">
+      <h2 class="h3">Summary</h2>
+      <dl>
+        <dt>Subtotal</dt><dd id="sum-sub">&#8377;0</dd>
+        <dt>Shipping</dt><dd id="sum-ship">Free</dd>
+        <dt class="total">Total</dt><dd class="total" id="sum-total">&#8377;0</dd>
+      </dl>
+      <button class="btn btn--primary btn--block" type="submit" form="checkout" id="checkout-btn">{{icon:chat}}<span data-pre data-live="Place order on WhatsApp">Send pre-order on WhatsApp</span></button>
+      <p class="form-note" style="margin-top:14px">Nothing is charged yet. We&rsquo;ll confirm your delivery date on WhatsApp and send a secure payment link. Prices include GST.</p>
+      <ul class="assure" style="margin-top:12px">
+        <li>{{icon:truck}}<span>Free shipping across India</span></li>
+        <li>{{icon:care}}<span>Damaged on arrival? We replace it.</span></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+<!--EXTRA-->
+<dialog class="dialog" id="order-dialog" aria-labelledby="order-title">
+  <div class="dialog__in">
+    <p class="eyebrow">Order <span id="order-ref"></span></p>
+    <h2 class="h2" id="order-title">Almost done.</h2>
+    <p>Send this message to us on WhatsApp. We&rsquo;ll reply to confirm your delivery date and share a secure payment link.</p>
+    <pre id="order-text"></pre>
+    <div class="row">
+      <a class="btn btn--primary" id="order-send" href="#" target="_blank" rel="noopener">{{icon:chat}}Send on WhatsApp</a>
+      <button class="btn btn--secondary" type="button" id="order-copy">Copy order</button>
+      <button class="btn btn--quiet" type="button" data-close-dialog>Back to cart</button>
+    </div>
+    <p class="form-note" id="order-nowa" hidden style="margin-top:14px">WhatsApp ordering isn&rsquo;t switched on yet. Copy your order and email it to <strong data-email>hello@greenpals.in</strong>, and we&rsquo;ll take it from there.</p>
+  </div>
+</dialog>

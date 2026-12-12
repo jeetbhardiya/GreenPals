@@ -1,0 +1,63 @@
+<!--{"title":"Refill bundle | GreenPals","description":"Fresh hair refills for your GreenPal: seed pads made from untreated seed, one full head of hair each. Pick a crop or a mix. ₹499 with free shipping in India.","nav":"shop","product":{"name":"GreenPals refill bundle","price":499,"image":"assets/img/refill.svg"},"search":"The GreenPals refill bundle product page. Pal owners pick a crop such as radish, sunflower or pea shoots, or a mix, choose a quantity and add refill seed pads to the cart for ₹499. Product page with an illustrated refill pack and crop options."}-->
+<div class="wrap">
+  <p class="crumbs"><a href="shop.html">Shop</a> &nbsp;/&nbsp; Refill bundle</p>
+  <div class="product">
+    <div class="gallery">
+      <div class="gallery__main" style="padding:8% 24% 6%"><img src="assets/img/refill.svg" alt="A GreenPals refill pack" width="240" height="300"></div>
+      <div class="gallery__thumbs">
+        <div><span>{{icon:sprout}}Untreated seed</span></div>
+        <div><span>{{icon:refill}}One pad, one head of hair</span></div>
+        <div><span>{{icon:truck}}Free shipping</span></div>
+      </div>
+    </div>
+
+    <form class="buy" id="refill-form" novalidate>
+      <p class="eyebrow">Keep it growing</p>
+      <h1 class="h1">Refill bundle</h1>
+      <div class="price-row"><span class="price">&#8377;499</span><span class="muted small">Free shipping in India. Price includes GST.</span></div>
+      <p>Fresh hair refills for the weeks after the first haircut. Each refill is a seed pad made from untreated seed: lift out the old pad, pop in a new one, and your pal grows a whole new head of hair.</p>
+
+      <fieldset>
+        <legend>Pick your crop</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="crop" value="mixed" checked><span>A mix</span></label>
+          <label class="chip"><input type="radio" name="crop" value="radish"><span>Radish</span></label>
+          <label class="chip"><input type="radio" name="crop" value="sunflower"><span>Sunflower</span></label>
+          <label class="chip"><input type="radio" name="crop" value="pea"><span>Pea shoots</span></label>
+          <label class="chip"><input type="radio" name="crop" value="fenugreek"><span>Fenugreek</span></label>
+          <label class="chip"><input type="radio" name="crop" value="mustard"><span>Mustard</span></label>
+        </div>
+        <p class="small muted" style="margin:12px 0 0">Any crop grows in any pal. Try a new one and give your pal a new look.</p>
+      </fieldset>
+
+      <div class="buy-actions">
+        <div class="qty"><button type="button" data-step="-1" aria-label="One fewer">{{icon:minus}}</button><input id="rqty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="One more">{{icon:plus}}</button></div>
+        <button class="btn btn--primary" type="submit" value="cart">Add to cart</button>
+        <button class="btn btn--secondary" type="submit" value="now">Buy now</button>
+      </div>
+
+      <ul class="assure">
+        <li>{{icon:refill}}<span>Pads in a bundle: [NUMBER]. Each pad grows one full head of hair.</span></li>
+        <li>{{icon:days}}<span>Sow by the date on the pack. Keep unopened packs somewhere cool and dry.</span></li>
+        <li>{{icon:chat}}<span>Pad didn&rsquo;t sprout after four days? Send us a photo on WhatsApp and we&rsquo;ll sort it out.</span></li>
+      </ul>
+    </form>
+  </div>
+</div>
+
+<section class="section section--card">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Choosing a crop</p>
+      <h2 class="h1">Every crop is a new hairstyle.</h2>
+    </div>
+    <div class="tastes" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+      <div class="taste"><strong>Radish</strong><span>Pink stems, peppery, fast</span></div>
+      <div class="taste"><strong>Sunflower</strong><span>Tall quiff, nutty, crunchy</span></div>
+      <div class="taste"><strong>Pea shoots</strong><span>Curls, sweet, a little thirsty</span></div>
+      <div class="taste"><strong>Fenugreek</strong><span>Neat and even, earthy</span></div>
+      <div class="taste"><strong>Mustard</strong><span>Buzz cut, spicy kick, fastest</span></div>
+      <div class="taste"><strong>A mix</strong><span>A bit of everything</span></div>
+    </div>
+  </div>
+</section>

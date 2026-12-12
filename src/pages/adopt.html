@@ -1,0 +1,96 @@
+<!--{"title":"Adopt a pal: starter kit | GreenPals","description":"A hand-finished ceramic pal that grows fresh microgreen hair in about a week, with an adoption certificate, three hair refills and a care card. ₹999 with free shipping in India.","nav":"shop","product":{"name":"GreenPals starter kit","price":999,"image":"assets/img/pals/pea.svg"},"search":"The GreenPals starter kit product page. Shoppers choose one of four pal characters, add a nickname and name for the adoption certificate with a live preview, mark it as a gift with a note, and add it to the cart for ₹999. Product page with an illustrated pal, options and a sample certificate."}-->
+<div class="wrap">
+  <p class="crumbs"><a href="shop.html">Shop</a> &nbsp;/&nbsp; Starter kit</p>
+  <div class="product">
+    <div class="gallery">
+      <div class="gallery__main"><img id="gallery-img" src="assets/img/pals/sunflower.svg" alt="" width="240" height="300"></div>
+      <div class="gallery__thumbs">
+        <div><span>{{icon:pot}}Hand-finished ceramic</span></div>
+        <div><span>{{icon:refill}}Three hair refills</span></div>
+        <div><span>{{icon:care}}Adoption certificate</span></div>
+      </div>
+    </div>
+
+    <form class="buy" id="adopt-form" novalidate>
+      <p class="eyebrow">Starter kit</p>
+      <h1 class="h1">Adopt a pal</h1>
+      <div class="price-row"><span class="price">&#8377;999</span><span class="muted small">Free shipping in India. Price includes GST.</span></div>
+      <p>Meet your new pal. It&rsquo;s a hand-finished ceramic pot that grows a full head of fresh microgreens in about a week. When the hair gets long, give it a haircut and add it to your lunch. Then pop in a refill and it grows back.</p>
+
+      <fieldset>
+        <legend>Choose your pal</legend>
+        <div class="picks">{{pal_picks}}</div>
+      </fieldset>
+      <div aria-live="polite" style="margin:-8px 0 24px">
+        <h2 class="h4" id="pal-name" style="margin:0 0 4px">The hype friend</h2>
+        <p class="small muted" id="pal-meta" style="margin:0 0 4px"></p>
+        <p class="quote" id="pal-catch" style="font-size:20px;margin:0"></p>
+      </div>
+
+      <fieldset>
+        <legend>Make the certificate yours <span class="muted">(optional)</span></legend>
+        <div class="two">
+          <div class="field"><label for="nickname">Your pal&rsquo;s nickname</label><input class="input" id="nickname" name="nickname" maxlength="20" autocomplete="off" placeholder="e.g. Curly"></div>
+          <div class="field"><label for="owner">Adopted by</label><input class="input" id="owner" name="owner" maxlength="24" autocomplete="name" placeholder="Name on the certificate"></div>
+        </div>
+        <div class="mini-cert">
+          <div class="cert" aria-label="Certificate preview">
+            <div class="cert__rule"></div>
+            <div class="cert__in">
+              <img src="assets/logo/greenpals-mark.svg" alt="GreenPals" width="80" height="78">
+              <p class="cert__eb">Certificate of adoption</p>
+              <p class="cert__this">This certifies that</p>
+              <p class="cert__name" id="cert-name">The hype friend</p>
+              <span class="potno">POT NO. 0000</span>
+              <p class="cert__body"><span id="cert-nick">has been adopted by <strong>you</strong></span> on <strong id="cert-date"></strong>, to be watered, admired and given regular haircuts.</p>
+              <div class="cert__foot"><span class="cert__qr"><i>QR</i>Scan for care tips<br>and refills</span><span class="cert__bar"></span><span style="text-align:right">greenpals.in<br>The GreenPals care team</span></div>
+            </div>
+          </div>
+          <p class="small muted" style="margin:12px 0 0">Your pal&rsquo;s own POT NO. is printed on its base and its certificate when it&rsquo;s made.</p>
+        </div>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="gift" name="gift"> This is a gift</label>
+      <div class="field" id="note-wrap" hidden style="margin-top:14px">
+        <label for="note">Gift note</label>
+        <textarea class="textarea" id="note" name="note" maxlength="200" placeholder="We'll print it on a card and tuck it into the box."></textarea>
+        <span class="hint">Up to 200 characters. We leave the price off gift orders.</span>
+      </div>
+
+      <div class="buy-actions">
+        <div class="qty"><button type="button" data-step="-1" aria-label="One fewer">{{icon:minus}}</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="One more">{{icon:plus}}</button></div>
+        <button class="btn btn--primary" type="submit" value="cart">Add to cart</button>
+        <button class="btn btn--secondary" type="submit" value="now"><span data-pre data-live="Buy now">Pre-order now</span></button>
+      </div>
+      <p class="form-note">We make pals in small batches. When you order, we confirm your delivery date on WhatsApp and send a secure payment link.</p>
+
+      <ul class="assure">
+        <li>{{icon:truck}}<span>Free shipping across India. Pals travel with dry seed pads, ready to plant.</span></li>
+        <li>{{icon:care}}<span>Arrived damaged? Send us a photo within 48 hours of delivery and we&rsquo;ll replace it.</span></li>
+        <li>{{icon:chat}}<span>Care messages on WhatsApp from your pal, and help from real people.</span></li>
+      </ul>
+    </form>
+  </div>
+</div>
+
+<section class="section section--card">
+  <div class="wrap grid-2" style="align-items:start">
+    <div>
+      <p class="eyebrow">The details</p>
+      <h2 class="h1">What you get.</h2>
+      <p class="lead muted">Everything for three full heads of hair, plus a pal that sticks around for many more.</p>
+      <a class="btn btn--quiet" href="how-it-works.html">See how growing works {{icon:arrow}}</a>
+    </div>
+    <div class="faq">
+      <details open><summary>What&rsquo;s in the box</summary><div class="answer"><ul>
+        <li>A hand-finished ceramic pal with its POT NO. on the base</li>
+        <li>An adoption certificate with your pal&rsquo;s nickname and a QR code to its page</li>
+        <li>Three hair refills (seed pads made from untreated seed)</li>
+        <li>A care card with four simple steps</li>
+        <li>WhatsApp care messages from your pal, if you&rsquo;d like them</li></ul></div></details>
+      <details><summary>Size and materials</summary><div class="answer"><p>Glazed ceramic, small enough for a windowsill or a desk. We&rsquo;ll share exact dimensions with the first batch. Wipe it with a damp cloth, and rinse it with warm water between refills.</p></div></details>
+      <details><summary>How long until the first haircut?</summary><div class="answer"><p>About a week. Most pals are ready somewhere between day 7 and day 12, depending on the crop and how much daylight they get.</p></div></details>
+      <details><summary>Shipping and pre-orders</summary><div class="answer"><p>Free across India. Pre-order pals are made in small batches; we confirm your delivery date on WhatsApp before you pay. <a href="shipping.html">Shipping and returns</a></p></div></details>
+    </div>
+  </div>
+</section>

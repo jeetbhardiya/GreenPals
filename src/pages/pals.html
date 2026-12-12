@@ -1,0 +1,62 @@
+<!--{"title":"Meet the pals | GreenPals","description":"Meet the GreenPals: the hype friend, the savage one, the mom friend, the romantic and more. Each pal has a crop for hair, a personality and a catchphrase. Take the quiz to find yours.","nav":"pals","search":"The GreenPals characters page. Visitors take a four-question personality quiz to find which pal they are, then read profiles of each character with its crop, hair, taste, growing pace, care quirk and catchphrase. Illustrated ceramic pot characters with microgreen hair."}-->
+<section class="page-head">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Meet the pals</p>
+      <h1 class="h1">Find your pal.</h1>
+      <p class="lead">Every pal has a crop for hair, a personality to match and a catchphrase it won&rsquo;t stop saying. The first batch has four. More are on the way.</p>
+      <div class="row"><a class="btn btn--primary" href="#quiz">Which pal are you?</a><a class="btn btn--quiet" href="#sunflower">Meet them {{icon:arrow}}</a></div>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:flex-end;gap:2%;background:var(--sage);border-radius:var(--radius-lg);padding:8% 6% 5%">
+      <img src="assets/img/pals/sunflower.svg" alt="" width="240" height="300" style="width:24%">
+      <img src="assets/img/pals/radish.svg" alt="" width="240" height="300" style="width:24%">
+      <img src="assets/img/pals/fenugreek.svg" alt="" width="240" height="300" style="width:24%">
+      <img src="assets/img/pals/pea.svg" alt="" width="240" height="300" style="width:24%">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quiz" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap" style="max-width:880px">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">The quiz</p>
+      <h2 class="h1">Which pal are you?</h2>
+      <p class="lead muted">Four questions. No wrong answers. Some very right ones.</p>
+    </div>
+    <form class="quiz" id="quiz-form" novalidate>
+      <fieldset class="quiz__q"><legend>It&rsquo;s Friday night. You&rsquo;re most likely&hellip;</legend><div class="quiz__opts">
+        <label class="chip"><input type="radio" name="q1" value="sunflower"><span>Hyping everyone&rsquo;s outfits before you leave</span></label>
+        <label class="chip"><input type="radio" name="q1" value="radish"><span>Roasting the group chat, lovingly</span></label>
+        <label class="chip"><input type="radio" name="q1" value="fenugreek"><span>Making sure everyone gets home safe</span></label>
+        <label class="chip"><input type="radio" name="q1" value="pea"><span>Writing a long message you may not send</span></label></div></fieldset>
+      <fieldset class="quiz__q"><legend>Your friends come to you for&hellip;</legend><div class="quiz__opts">
+        <label class="chip"><input type="radio" name="q2" value="sunflower"><span>A pep talk</span></label>
+        <label class="chip"><input type="radio" name="q2" value="radish"><span>The honest truth</span></label>
+        <label class="chip"><input type="radio" name="q2" value="fenugreek"><span>Snacks and a plan</span></label>
+        <label class="chip"><input type="radio" name="q2" value="pea"><span>Advice on their love life</span></label></div></fieldset>
+      <fieldset class="quiz__q"><legend>Pick a breakfast.</legend><div class="quiz__opts">
+        <label class="chip"><input type="radio" name="q3" value="sunflower"><span>A big brunch with everyone</span></label>
+        <label class="chip"><input type="radio" name="q3" value="radish"><span>Black coffee. That&rsquo;s it.</span></label>
+        <label class="chip"><input type="radio" name="q3" value="fenugreek"><span>Oats, fruit and a glass of water</span></label>
+        <label class="chip"><input type="radio" name="q3" value="pea"><span>Pancakes, shared</span></label></div></fieldset>
+      <fieldset class="quiz__q"><legend>The view from your windowsill?</legend><div class="quiz__opts">
+        <label class="chip"><input type="radio" name="q4" value="sunflower"><span>The busiest street in town</span></label>
+        <label class="chip"><input type="radio" name="q4" value="radish"><span>The neighbours, so you can judge them</span></label>
+        <label class="chip"><input type="radio" name="q4" value="fenugreek"><span>The plants you keep alive</span></label>
+        <label class="chip"><input type="radio" name="q4" value="pea"><span>Rain. Obviously.</span></label></div></fieldset>
+      <button class="btn btn--primary" type="submit">Meet my pal</button>
+      <div id="quiz-result" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--card" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The pals</p>
+      <h2 class="h1">The full roster.</h2>
+      <p class="lead muted">The first batch is the hype friend, the savage one, the mom friend and the romantic. The rest arrive in later batches.</p>
+    </div>
+    {{pal_profiles}}
+  </div>
+</section>
