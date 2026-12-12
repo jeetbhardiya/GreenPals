@@ -62,7 +62,24 @@ That rewrites the HTML pages, the pal drawings, `assets/js/pals-data.js`, `sitem
 
 ## Deploying
 
-Upload everything except `src/` and this README to any static host (Netlify, Cloudflare Pages, Vercel, GitHub Pages or plain hosting), point greenpals.in at it, and set `404.html` as the not-found page. All links are relative except on the 404 page, which uses root links so it works at any address.
+### GitHub Pages (current preview)
+
+1. In the repo on GitHub: **Settings > Pages > Build and deployment > Source: Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
+2. After a minute or two the site is at **https://jeetbhardiya.github.io/GreenPals/**.
+3. GitHub Pages from a private repo needs a paid GitHub plan (Pro, Team or Enterprise). On the free plan, either make the repo public or use Netlify or Cloudflare Pages, which deploy private repos for free.
+
+`.nojekyll` tells GitHub Pages to serve the files as they are. The site is public once Pages is on, so two settings in `src/build.py` keep it low-key until launch:
+
+- `ALLOW_INDEXING = False` adds a noindex tag to every page and makes robots.txt block search engines. Set it to `True` at launch (after the design filings) and rebuild.
+- `BASE_PATH = "/GreenPals/"` is only used by the 404 page. Change it to `"/"` when greenpals.in points at the site.
+
+### Custom domain (greenpals.in)
+
+Once the domain is registered: in **Settings > Pages > Custom domain** enter `greenpals.in`, add the DNS records GitHub shows (four A records for the apex, or a CNAME for www), tick **Enforce HTTPS**, set `BASE_PATH = "/"`, rebuild and push.
+
+### Other hosts
+
+Any static host works (Netlify, Cloudflare Pages, Vercel or plain hosting): no build command, publish the repo root, and set `404.html` as the not-found page. All links are relative except on the 404 page.
 
 ## Brand files used
 

@@ -28,6 +28,11 @@ sys.path.insert(0, SRC)
 import art  # noqa: E402
 
 SITE = "https://greenpals.in/"
+# Where the site is served from. GitHub Pages project sites live under /<repo>/;
+# change to "/" once greenpals.in points at the site. Only the 404 page uses it.
+BASE_PATH = "/GreenPals/"
+# Keep search engines out until launch (design filings first). Set True to go live.
+ALLOW_INDEXING = False
 PALS = json.load(open(os.path.join(SRC, "pals.json")))
 NAV = [
     ("shop", "shop.html", "Shop"),
@@ -162,10 +167,10 @@ def build_pages():
                 .replace("{{content}}", body.strip())
                 .replace("{{extra}}", extra.strip()))
         page = expand(page)
-        if meta.get("noindex"):
+        if meta.get("noindex") or not ALLOW_INDEXING:
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
         if fn == "404.html":  # hosts serve this at any path, so links must start from the site root
-            page = re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]+)"', r'\1="/\2"', page)
+            page = re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]+)"', lambda m: f'{m.group(1)}="{BASE_PATH}{m.group(2)}"', page)
         open(os.path.join(ROOT, fn), "w").write(page)
         names.append((fn, meta))
     return names
@@ -188,7 +193,8 @@ def build_assets(pages):
         for fn, meta in pages if not meta.get("noindex"))
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    robots = f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n" if ALLOW_INDEXING else "User-agent: *\nDisallow: /\n"
+    open(os.path.join(ROOT, "robots.txt"), "w").write(robots)
     open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps({
         "name": "GreenPals", "short_name": "GreenPals", "start_url": "/", "display": "standalone",
         "background_color": "#EAEDE4", "theme_color": "#EAEDE4",
