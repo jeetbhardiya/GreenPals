@@ -23,7 +23,7 @@ A static website for GreenPals, built on the GreenPals brand kit (logo files, Fo
 
 ## Before going live
 
-1. **assets/js/config.js**: add the WhatsApp Business number (country code, no +), confirm the Instagram handle, and optionally a form endpoint (Formspree or a Google Apps Script web app) so sign-ups, contact messages and orders are saved.
+1. **assets/js/config.js**: add the WhatsApp Business number (country code, no +) and optionally a form endpoint (Formspree or a Google Apps Script web app) so sign-ups, contact messages and orders are saved.
 2. **Fill every [BRACKET]**: legal entity name, registered address, GSTIN, FSSAI number, grievance officer (privacy), delivery days (shipping) and pads per refill bundle (refills). Have the three policy pages checked by a lawyer.
 3. **Confirm the promises** the copy makes: free shipping, 48-hour damage replacement, 7-day returns on unused pals, cancellation before dispatch, refunds within 7 working days, replacement pads that don't sprout in 4 days, care timings (day 7 to 12, 5 to 8 cm) against the supplier's pads.
 4. **Characters**: the pal drawings and archetype names are placeholders until the final character art and names are ready. File the design registrations before the site is public (nothing goes public before the filings).

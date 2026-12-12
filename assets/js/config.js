@@ -7,8 +7,8 @@ window.GP_CONFIG = {
   // Public email shown on the site.
   email: "hello@greenpals.in",
 
-  // Instagram handle without "@". @greenpals and @greenpals.in were taken on 12 Dec 2026; confirm before launch.
-  instagram: "greenpalsindia",
+  // Instagram handle without "@".
+  instagram: "greenpals.in",
 
   // Optional: a form endpoint (Formspree, Google Apps Script web app, etc.) that accepts a JSON POST.
   // When set, sign-ups, contact messages and orders are also sent there.
